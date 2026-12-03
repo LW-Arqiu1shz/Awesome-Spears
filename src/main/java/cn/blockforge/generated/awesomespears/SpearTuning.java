@@ -1,13 +1,13 @@
 package cn.blockforge.generated.awesomespears;
 
-import net.minecraft.spearcore.init.SpearEnchantments;
-import net.minecraft.spearcore.item.SpearItem;
+import cn.blockforge.generated.awesomespears.compat.SpearMods;
+import cn.blockforge.generated.awesomespears.compat.backported.BackportedSpearsCompat;
+import cn.blockforge.generated.awesomespears.compat.spearcore.SpearCoreCompat;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -24,19 +24,25 @@ public final class SpearTuning {
     }
 
     public static boolean isSpear(ItemStack stack) {
-        return !stack.isEmpty() && stack.getItem() instanceof SpearItem;
+        return !stack.isEmpty() && (isSpearCoreSpear(stack)
+                || SpearMods.BACKPORTED_SPEARS && BackportedSpearsCompat.isSpear(stack));
+    }
+
+    /** 是 Spear Core 的长矛（否则就是 Backported Spears 的） */
+    public static boolean isSpearCoreSpear(ItemStack stack) {
+        return SpearMods.SPEAR_CORE && SpearCoreCompat.isSpear(stack);
     }
 
     public static boolean holdsSpear(Entity entity) {
         return entity instanceof LivingEntity living && (isSpear(living.getMainHandItem()) || isSpear(living.getUseItem()));
     }
 
-    /** 与 Spear Core 读取突进等级的方式一致 */
+    /** 按长矛来自哪个前置，读它自己的突进附魔 */
     public static int lungeLevel(Level level, ItemStack stack) {
         if (!isSpear(stack)) {
             return 0;
         }
-        return EnchantmentHelper.getItemEnchantmentLevel(SpearEnchantments.LUNGE.get(), stack);
+        return isSpearCoreSpear(stack) ? SpearCoreCompat.lungeLevel(stack) : BackportedSpearsCompat.lungeLevel(stack);
     }
 
     public static int lungeLevel(Player player, ItemStack stack) {
@@ -52,10 +58,6 @@ public final class SpearTuning {
                 && player.getTicksUsingItem() >= MIN_BRACE_TICKS && isSpear(player.getUseItem());
     }
 
-    public static boolean isChargingSpear(Player player) {
-        return SpearItem.isChargingSpear(player);
-    }
-
     public static boolean isChargingLungeSpear(Player player) {
         if (player.isUsingItem() && player.getUsedItemHand() == InteractionHand.MAIN_HAND) {
             ItemStack stack = player.getUseItem();
@@ -69,8 +71,11 @@ public final class SpearTuning {
     }
 
     public static boolean canBraceStab(Player player) {
-        return isBracingLungeSpear(player) && player.getUseItem().getItem() instanceof SpearItem spear
-                && SpearItem.canPlayerPerformStab(player, spear);
+        if (!isBracingLungeSpear(player)) {
+            return false;
+        }
+        ItemStack stack = player.getUseItem();
+        return isSpearCoreSpear(stack) ? SpearCoreCompat.canPerformStab(player, stack) : BackportedSpearsCompat.canPerformStab(player, stack);
     }
 
     public static boolean canLunge(Player player) {

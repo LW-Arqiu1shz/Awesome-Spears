@@ -26,16 +26,33 @@ minecraft {
 }
 
 repositories {
-    // 前置 Spear Core 的 jar 放在 libs\ 里
-    flatDir { dirs 'libs' }
+    // 前置模组的 jar 放在 libs\ 里；阿秋模组核心（arqiucore）放在 compile-libs\ 里
+    flatDir { dirs 'libs', 'compile-libs' }
 }
+
+// 阿秋模组核心整个嵌进本模组的 jar（Jar-in-Jar）：jarJar 任务的输出就是成品 jar（不带后缀），
+// 普通 jar 任务的输出改名 -slim，只是中间产物。
+jarJar.enable()
+tasks.named('jar') { archiveClassifier = 'slim' }
+tasks.named('jarJar') { archiveClassifier = '' }
 
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
-    // Spear Core：编译期可见，开发环境 runServer 时也加载；不打进本模组 jar（玩家需要单独安装）
+    // 阿秋模组核心（arqiucore）：更新提醒、模组列表双语名称等通用功能，玩家无需另装；
+    // 几个模组都带着时 Forge 只加载最新的一份。
+    jarJar(group: 'io.github.lwarqiu1shz', name: 'arqiucore', version: '1.0.0+1.20.1Forge') {
+        jarJar.ranged(it, '[1.0.0,2.0.0)')
+    }
+    // 前置 Spear Core / Backported Spears：编译期可见，不打进本模组 jar（玩家装其中一个）
+    // 开发环境 runServer 默认加载 Spear Core；加 -PwithBackportedSpears 改为加载 Backported Spears
     compileOnly fg.deobf("local:spearcore-1.20.1-forge:3.2.1")
-    runtimeOnly fg.deobf("local:spearcore-1.20.1-forge:3.2.1")
+    compileOnly fg.deobf("local:spears-forge:1.4.7")
+    if (project.hasProperty('withBackportedSpears')) {
+        runtimeOnly fg.deobf("local:spears-forge:1.4.7")
+    } else {
+        runtimeOnly fg.deobf("local:spearcore-1.20.1-forge:3.2.1")
+    }
 }
 
 mixin {
@@ -49,7 +66,8 @@ tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 processResources {
     def props = [minecraft_version_range: minecraft_version_range, forge_version: forge_version,
                  loader_version_range: loader_version_range, mod_id: mod_id, mod_name: mod_name,
-                 mod_version: mod_version, spearcore_version_range: spearcore_version_range]
+                 mod_version: mod_version, spearcore_version_range: spearcore_version_range,
+                 backported_spears_version_range: backported_spears_version_range]
     inputs.properties props
     filteringCharset = 'UTF-8'
     filesMatching('META-INF/mods.toml') { expand props }
@@ -57,3 +75,4 @@ processResources {
 
 // 1.20.1 正式环境是 SRG 名，每次 jar 之后必须重混淆
 tasks.named('jar') { finalizedBy 'reobfJar' }
+tasks.named('jarJar') { finalizedBy 'reobfJarJar' }

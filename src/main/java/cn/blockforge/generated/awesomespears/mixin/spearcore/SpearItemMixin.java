@@ -1,7 +1,7 @@
-package cn.blockforge.generated.awesomespears.mixin;
+package cn.blockforge.generated.awesomespears.mixin.spearcore;
 
 import cn.blockforge.generated.awesomespears.SpearConfig;
-import cn.blockforge.generated.awesomespears.SpearHitScan;
+import cn.blockforge.generated.awesomespears.compat.spearcore.SpearCoreHitScan;
 import cn.blockforge.generated.awesomespears.SpearPlayerState;
 import cn.blockforge.generated.awesomespears.SpearTuning;
 import java.util.List;
@@ -139,7 +139,7 @@ public abstract class SpearItemMixin {
                                                    CallbackInfoReturnable<List<EntityHitResult>> cir) {
         List<EntityHitResult> hits = cir.getReturnValue();
         if (hits != null && SpearConfig.isEnabled(SpearConfig.Option.HIT_MOVING_TARGETS)) {
-            SpearHitScan.augment(user, spear, margin, predicate, hits);
+            SpearCoreHitScan.augment(user, spear, margin, predicate, hits);
         }
     }
 

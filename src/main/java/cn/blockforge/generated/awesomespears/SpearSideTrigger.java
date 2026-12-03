@@ -1,14 +1,16 @@
 package cn.blockforge.generated.awesomespears;
 
-import cn.blockforge.generated.awesomespears.mixin.LivingEntityAccessor;
-import net.minecraft.spearcore.item.SpearItem;
+import cn.blockforge.generated.awesomespears.compat.backported.BackportedSpearsCompat;
+import cn.blockforge.generated.awesomespears.compat.spearcore.SpearCoreCompat;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 /**
  * 刺击后马上右键蓄力：补上突进，并跳过蓄力起手。
- * 两端都要跑：客户端负责玩家自己的位移，服务端负责耐久和音效（与 Spear Core 的突进做法一致）。
+ * Spear Core：两端都要跑，客户端负责玩家自己的位移，服务端负责耐久和音效。
+ * Backported Spears：突进只在服务端结算，位移会同步给客户端。
  * 必须在「已开始使用物品」之后调用（客户端玩家要等 LocalPlayer.startUsingItem 跑完才算开始使用）。
  */
 public final class SpearSideTrigger {
@@ -24,13 +26,13 @@ public final class SpearSideTrigger {
             return;
         }
         ItemStack stack = player.getUseItem();
-        if (stack.getItem() instanceof SpearItem spear) {
-            LivingEntityAccessor access = (LivingEntityAccessor) player;
-            int duration = stack.getUseDuration();
-            access.awesome_spears$setUseItemRemaining(
-                    Math.min(access.awesome_spears$getUseItemRemaining(), duration - spear.getDelayTicks()));
+        if (SpearTuning.isSpearCoreSpear(stack)) {
+            SpearCoreCompat.lungeOnChargeStart(player, stack);
+        } else if (player instanceof ServerPlayer serverPlayer) {
+            BackportedSpearsCompat.lungeOnChargeStart(serverPlayer, stack);
+        } else {
+            return;
         }
-        SpearItem.jerotesLungeForwardMaybe(player);
         state.awesome_spears$setPendingLungeTick(SpearTuning.NO_PENDING_TICK);
     }
 }

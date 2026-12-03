@@ -25,10 +25,17 @@ versionRange="${minecraft_version_range}"
 ordering="NONE"
 side="BOTH"
 
-# 1.20.1 没有原版长矛，本模组改的是 Spear Core（矛核心）提供的长矛，没装它无法使用
+# 1.20.1 没有原版长矛，本模组改的是前置模组提供的长矛：Spear Core（矛核心）或 Backported Spears，至少装一个
 [[dependencies.awesome_spears]]
 modId="spearcore"
-mandatory=true
+mandatory=false
 versionRange="${spearcore_version_range}"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.awesome_spears]]
+modId="spears"
+mandatory=false
+versionRange="${backported_spears_version_range}"
 ordering="AFTER"
 side="BOTH"
