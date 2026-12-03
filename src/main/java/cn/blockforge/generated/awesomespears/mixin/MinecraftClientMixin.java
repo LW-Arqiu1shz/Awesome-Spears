@@ -5,9 +5,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.spearcore.item.SpearItem;
-import net.minecraft.spearcore.network.SpearStabAttackPacket;
-import net.neoforged.neoforge.network.PacketDistributor;
+import cn.blockforge.generated.awesomespears.compat.backported.BackportedSpearsCompat;
+import cn.blockforge.generated.awesomespears.compat.spearcore.SpearCoreCompat;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -45,8 +44,11 @@ public abstract class MinecraftClientMixin {
             this.awesome_spears$queuedStab--;
             if (SpearTuning.canBraceStab(this.player)) {
                 this.awesome_spears$queuedStab = 0;
-                PacketDistributor.sendToServer(new SpearStabAttackPacket());
-                SpearItem.jerotesLungeForwardMaybe(this.player);
+                if (SpearTuning.isSpearCoreSpear(this.player.getUseItem())) {
+                    SpearCoreCompat.braceStab(this.player);
+                } else {
+                    BackportedSpearsCompat.braceStab(this.player);
+                }
                 this.player.resetAttackStrengthTicker();
             }
         }

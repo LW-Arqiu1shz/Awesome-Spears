@@ -1,4 +1,4 @@
-package cn.blockforge.generated.awesomespears.mixin;
+package cn.blockforge.generated.awesomespears.mixin.spearcore;
 
 import net.minecraft.spearcore.item.SpearItem;
 import net.minecraft.world.entity.Entity;

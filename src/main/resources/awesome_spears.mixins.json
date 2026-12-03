@@ -1,21 +1,24 @@
 {
   "required": true,
   "package": "cn.blockforge.generated.awesomespears.mixin",
+  "plugin": "cn.blockforge.generated.awesomespears.compat.AwesomeSpearsMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "minVersion": "0.8",
   "mixins": [
     "LivingEntityAccessor",
     "LivingEntityMixin",
     "PlayerMixin",
-    "SpearItemInvoker",
-    "SpearItemMixin"
+    "spearcore.SpearItemInvoker",
+    "spearcore.SpearItemMixin",
+    "backported.ApplyExhaustionMixin",
+    "backported.ApplyImpulseMixin",
+    "backported.KineticWeaponMixin",
+    "backported.PiercingWeaponMixin",
+    "backported.SpearsMixin"
   ],
   "client": [
     "LocalPlayerMixin",
-    "MinecraftClientMixin",
-    "client.ModListScreenMixin",
-    "client.ModListEntryMixin",
-    "client.ModListSortMixin"
+    "MinecraftClientMixin"
   ],
   "injectors": {
     "defaultRequire": 1

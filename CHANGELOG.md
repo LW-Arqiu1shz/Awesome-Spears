@@ -1,5 +1,11 @@
 # 更新记录 / Changelog
 
+## 1.2.1
+
+- 优化通用模组逻辑，转而使用通用库（阿秋模组核心 Arqiu Core，已内嵌进 jar，无需另装）而非重复代码。
+
+- Common features now come from a shared library (Arqiu Core, bundled inside the jar — no separate install needed) instead of duplicated code.
+
 ## 1.2.0
 
 - 加入配置选项，现在可以自由开关模组的每个功能。

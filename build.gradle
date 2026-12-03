@@ -18,19 +18,27 @@ neoForge {
     mods { "${mod_id}" { sourceSet(sourceSets.main) } }
 }
 repositories {
+    flatDir { dirs 'compile-libs' }
     maven { url = 'https://maven.fabricmc.net/' }
     mavenCentral()
 }
 dependencies {
-    // 前置 Spear Core：只在编译期可见，不打进本模组 jar（玩家需要单独安装）
+    // 阿秋模组核心（arqiucore）：更新提醒、模组列表双语名称等通用功能。整个嵌进本模组的 jar（Jar-in-Jar），玩家无需另装；
+    // 几个模组都带着时 NeoForge 只加载最新的一份。jar 放在 compile-libs\ 里。
+    jarJar(implementation('io.github.lwarqiu1shz:arqiucore')) {
+        version { strictly '[1.0.0,2.0.0)'; prefer '1.0.0+1.21.1NeoForge' }
+    }
+    // 前置 Spear Core / Backported Spears：只在编译期可见，不打进本模组 jar（玩家装其中一个）
     compileOnly files('libs/spearcore-1.21.1-neo-3.2.1.jar')
+    compileOnly files('libs/spears-neoforge-1.6.0.jar')
     compileOnly 'net.fabricmc:sponge-mixin:0.15.2+mixin.0.8.7'
 }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 processResources {
     def props = [minecraft_version_range: minecraft_version_range, neo_version: neo_version,
                  loader_version_range: loader_version_range, mod_id: mod_id, mod_name: mod_name,
-                 mod_version: mod_version, spearcore_version_range: spearcore_version_range]
+                 mod_version: mod_version, spearcore_version_range: spearcore_version_range,
+                 backported_spears_version_range: backported_spears_version_range]
     inputs.properties props
     filteringCharset = 'UTF-8'
     filesMatching('META-INF/neoforge.mods.toml') { expand props }
