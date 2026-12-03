@@ -14,8 +14,7 @@
     "ServerGamePacketListenerImplMixin"
   ],
   "client": [
-    "MinecraftClientMixin",
-    "client.ModListSearchMixin"
+    "MinecraftClientMixin"
   ],
   "injectors": {
     "defaultRequire": 1
