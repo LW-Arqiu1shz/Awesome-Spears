@@ -13,10 +13,7 @@
     "ServerGamePacketListenerImplMixin"
   ],
   "client": [
-    "MinecraftClientMixin",
-    "client.ModListScreenMixin",
-    "client.ModListEntryMixin",
-    "client.ModListSortMixin"
+    "MinecraftClientMixin"
   ],
   "injectors": {
     "defaultRequire": 1
