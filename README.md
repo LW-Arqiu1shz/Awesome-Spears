@@ -59,7 +59,7 @@
 
 需要 **JDK 21** 和 **Gradle 9.7+**（仓库里没有附带 Gradle Wrapper）。
 
-编译前先下载 [Spear Core](https://modrinth.com/mod/spear-core) 1.21.1 NeoForge 版 3.2.1，改名为 `spearcore-1.21.1-neo-3.2.1.jar` 放进 `libs/` 文件夹（jar 不进仓库）。然后在根目录运行：
+编译前先下载 [Spear Core](https://modrinth.com/mod/spear-core) 1.21.1 NeoForge 版 3.2.1，改名为 `spearcore-1.21.1-neo-3.2.1.jar`；再下载 [Backported Spears](https://modrinth.com/mod/backported-spears) 1.21.1 NeoForge 版 1.6.0，改名为 `spears-neoforge-1.6.0.jar`。两个都放进 `libs/` 文件夹（jar 不进仓库）。然后在根目录运行：
 
 ```
 gradle build
@@ -122,7 +122,7 @@ Each version lives on its own **branch** (`26.3Fabric` is the default branch); t
 
 Requires **JDK 21** and **Gradle 9.7+** (no Gradle Wrapper is included).
 
-Before building, download [Spear Core](https://modrinth.com/mod/spear-core) 3.2.1 for 1.21.1 NeoForge, rename it to `spearcore-1.21.1-neo-3.2.1.jar` and put it in `libs/` (jars are not committed). Then run, in the repository root:
+Before building, download [Spear Core](https://modrinth.com/mod/spear-core) 3.2.1 for 1.21.1 NeoForge, rename it to `spearcore-1.21.1-neo-3.2.1.jar`; also download [Backported Spears](https://modrinth.com/mod/backported-spears) 1.6.0 for 1.21.1 NeoForge and rename it to `spears-neoforge-1.6.0.jar`. Put both in `libs/` (jars are not committed). Then run, in the repository root:
 
 ```
 gradle build
