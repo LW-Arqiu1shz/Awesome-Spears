@@ -60,7 +60,7 @@
 这个分支附带了 Gradle Wrapper（Gradle 8.8，ForgeGradle 6 需要它），需要 **JDK 17 或 21**
 （Gradle 8.8 跑不了 Java 25，运行前把 `JAVA_HOME` 设成 JDK 17/21）。
 
-编译前先下载 [Spear Core](https://modrinth.com/mod/spear-core) 1.20.1 Forge 版 3.2.1，改名为 `spearcore-1.20.1-forge-3.2.1.jar` 放进 `libs/` 文件夹（jar 不进仓库）。然后在根目录运行：
+编译前先下载 [Spear Core](https://modrinth.com/mod/spear-core) 1.20.1 Forge 版 3.2.1，改名为 `spearcore-1.20.1-forge-3.2.1.jar`；再下载 [Backported Spears](https://modrinth.com/mod/backported-spears) 1.20.1 Forge 版 1.4.7，改名为 `spears-forge-1.4.7.jar`。两个都放进 `libs/` 文件夹（jar 不进仓库）。然后在根目录运行：
 
 ```
 gradlew build
@@ -124,7 +124,7 @@ Each version lives on its own **branch** (`26.3Fabric` is the default branch); t
 This branch ships a Gradle Wrapper (Gradle 8.8, required by ForgeGradle 6) and needs **JDK 17 or 21**
 (Gradle 8.8 cannot run on Java 25 — point `JAVA_HOME` at JDK 17/21 first).
 
-Before building, download [Spear Core](https://modrinth.com/mod/spear-core) 3.2.1 for 1.20.1 Forge, rename it to `spearcore-1.20.1-forge-3.2.1.jar` and put it in `libs/` (jars are not committed). Then run, in the repository root:
+Before building, download [Spear Core](https://modrinth.com/mod/spear-core) 3.2.1 for 1.20.1 Forge, rename it to `spearcore-1.20.1-forge-3.2.1.jar`; also download [Backported Spears](https://modrinth.com/mod/backported-spears) 1.4.7 for 1.20.1 Forge and rename it to `spears-forge-1.4.7.jar`. Put both in `libs/` (jars are not committed). Then run, in the repository root:
 
 ```
 gradlew build
