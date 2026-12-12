@@ -11,7 +11,9 @@
     "PlayerMixin",
     "spearcore.SpearItemInvoker",
     "spearcore.SpearItemMixin",
-    "backported.BackportedSpearItemMixin"
+    "backported.BackportedSpearItemMixin",
+    "backported.BackportedLegacyStabMixin",
+    "backported.BackportedStabOverrideMixin"
   ],
   "client": [
     "LocalPlayerMixin",

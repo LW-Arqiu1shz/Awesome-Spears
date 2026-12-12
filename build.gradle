@@ -41,15 +41,17 @@ dependencies {
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
     // 阿秋模组核心（arqiucore）：更新提醒、模组列表双语名称等通用功能，玩家无需另装；
     // 几个模组都带着时 Forge 只加载最新的一份。
-    jarJar(group: 'io.github.lwarqiu1shz', name: 'arqiucore', version: '1.0.0+1.20.1Forge') {
+    jarJar(group: 'io.github.lwarqiu1shz', name: 'arqiucore', version: '1.1.0+1.20.1Forge') {
         jarJar.ranged(it, '[1.0.0,2.0.0)')
     }
     // 前置 Spear Core / Backported Spears：编译期可见，不打进本模组 jar（玩家装其中一个）
     // 开发环境 runServer 默认加载 Spear Core；加 -PwithBackportedSpears 改为加载 Backported Spears
+    // （默认 1.6.0；再加 -PbsLegacy 改为加载 1.4.7，旧版的 stab 还在 SpearItem 里。
+    //  旧版 jar 改名 spears-forge-legacy，因为 ForgeGradle 同一个名字只能反混淆一个版本）
     compileOnly fg.deobf("local:spearcore-1.20.1-forge:3.2.1")
-    compileOnly fg.deobf("local:spears-forge:1.4.7")
+    compileOnly fg.deobf("local:spears-forge:1.6.0")
     if (project.hasProperty('withBackportedSpears')) {
-        runtimeOnly fg.deobf("local:spears-forge:1.4.7")
+        runtimeOnly fg.deobf(project.hasProperty('bsLegacy') ? "local:spears-forge-legacy:1.4.7" : "local:spears-forge:1.6.0")
     } else {
         runtimeOnly fg.deobf("local:spearcore-1.20.1-forge:3.2.1")
     }

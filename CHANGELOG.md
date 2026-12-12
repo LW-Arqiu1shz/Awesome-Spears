@@ -3,8 +3,10 @@
 ## 1.2.1
 
 - 优化通用模组逻辑，转而使用通用库（阿秋模组核心 Arqiu Core，已内嵌进 jar，无需另装）而非重复代码。
+- 1.21.1 和 1.20.1 版加入 Backported Spears 联动适配（也能继续配合 Spear Core 使用）。
 
 - Common features now come from a shared library (Arqiu Core, bundled inside the jar — no separate install needed) instead of duplicated code.
+- The 1.21.1 and 1.20.1 versions now also support Backported Spears (Spear Core still works too).
 
 ## 1.2.0
 
