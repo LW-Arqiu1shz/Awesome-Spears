@@ -37,10 +37,10 @@
 
 ### 配置
 
-每个功能都能单独开关，默认全部开启；关掉后恢复原版的效果（1.21.1 / 1.20.1 是恢复 Spear Core 的效果）。
+每个功能都能单独开关，默认全部开启；关掉后恢复原版的效果（1.21.1 / 1.20.1 是恢复前置模组的效果）。
 配置文件是 `config/awesome_spears.json`，也可以在游戏里打开配置界面：Fabric 版通过 Mod Menu，NeoForge / Forge 版在模组列表里点「配置」。
 
-客户端和服务端都要安装。原版 1.21.1 / 1.20.1 没有长矛，这两个版本是 [Spear Core](https://modrinth.com/mod/spear-core) 的附属，需要先装 Spear Core。
+客户端和服务端都要安装。原版 1.21.1 / 1.20.1 没有长矛，这两个版本需要装 [Spear Core](https://modrinth.com/mod/spear-core) 或 [Backported Spears](https://modrinth.com/mod/backported-spears) 其中一个（同一个 jar，自动识别，两个都装也可以）。
 
 ### 支持的版本
 
@@ -50,8 +50,8 @@
 | [`26.1.2NeoForge`](../../tree/26.1.2NeoForge) | 26.1.2 | NeoForge 26.1.2.103+ |
 | [`26.3Fabric`](../../tree/26.3Fabric) | 26.3 | Fabric Loader 0.19.3+（Mod Menu 可选） |
 | [`26.3NeoForge`](../../tree/26.3NeoForge) | 26.3 | NeoForge 26.3.0.51-beta+ |
-| [`1.21.1NeoForge`](../../tree/1.21.1NeoForge) | 1.21.1 | NeoForge 21.1.244+，需要 [Spear Core](https://modrinth.com/mod/spear-core) 3.2.0+ |
-| [`1.20.1Forge`](../../tree/1.20.1Forge) | 1.20.1 | Forge 47+，需要 [Spear Core](https://modrinth.com/mod/spear-core) 3.2.0+ |
+| [`1.21.1NeoForge`](../../tree/1.21.1NeoForge) | 1.21.1 | NeoForge 21.1.244+，需要 [Spear Core](https://modrinth.com/mod/spear-core) 3.2.0+ 或 [Backported Spears](https://modrinth.com/mod/backported-spears) 1.6.0+ |
+| [`1.20.1Forge`](../../tree/1.20.1Forge) | 1.20.1 | Forge 47+，需要 [Spear Core](https://modrinth.com/mod/spear-core) 3.2.0+ 或 [Backported Spears](https://modrinth.com/mod/backported-spears) 1.4.7+（Backported Spears 要 Forge 47.4+） |
 
 每个版本是仓库里的一个**分支**（`26.3Fabric` 是默认分支），分支根目录就是 Gradle 工程，更新记录见 [CHANGELOG.md](CHANGELOG.md)。
 
@@ -99,11 +99,12 @@ I'm aiming at the sky, so why do I still dash sideways? Trust me: install this m
 ### Configuration
 
 Every feature can be turned on or off on its own; all are on by default, and turning one off restores the vanilla behaviour
-(on 1.21.1 / 1.20.1, Spear Core's behaviour). The config file is `config/awesome_spears.json`; there is also an in-game
+(on 1.21.1 / 1.20.1, the required mod's behaviour). The config file is `config/awesome_spears.json`; there is also an in-game
 config screen — via Mod Menu on Fabric, or the "Config" button in the mod list on NeoForge / Forge.
 
-Install on both client and server. Vanilla 1.21.1 / 1.20.1 has no spears, so those two versions are add-ons for
-[Spear Core](https://modrinth.com/mod/spear-core) and need it installed.
+Install on both client and server. Vanilla 1.21.1 / 1.20.1 has no spears, so those two versions need either
+[Spear Core](https://modrinth.com/mod/spear-core) or [Backported Spears](https://modrinth.com/mod/backported-spears)
+(same jar, detected automatically; having both is fine too).
 
 ### Supported versions
 
@@ -113,8 +114,8 @@ Install on both client and server. Vanilla 1.21.1 / 1.20.1 has no spears, so tho
 | [`26.1.2NeoForge`](../../tree/26.1.2NeoForge) | 26.1.2 | NeoForge 26.1.2.103+ |
 | [`26.3Fabric`](../../tree/26.3Fabric) | 26.3 | Fabric Loader 0.19.3+ (Mod Menu optional) |
 | [`26.3NeoForge`](../../tree/26.3NeoForge) | 26.3 | NeoForge 26.3.0.51-beta+ |
-| [`1.21.1NeoForge`](../../tree/1.21.1NeoForge) | 1.21.1 | NeoForge 21.1.244+, requires [Spear Core](https://modrinth.com/mod/spear-core) 3.2.0+ |
-| [`1.20.1Forge`](../../tree/1.20.1Forge) | 1.20.1 | Forge 47+, requires [Spear Core](https://modrinth.com/mod/spear-core) 3.2.0+ |
+| [`1.21.1NeoForge`](../../tree/1.21.1NeoForge) | 1.21.1 | NeoForge 21.1.244+, requires [Spear Core](https://modrinth.com/mod/spear-core) 3.2.0+ or [Backported Spears](https://modrinth.com/mod/backported-spears) 1.6.0+ |
+| [`1.20.1Forge`](../../tree/1.20.1Forge) | 1.20.1 | Forge 47+, requires [Spear Core](https://modrinth.com/mod/spear-core) 3.2.0+ or [Backported Spears](https://modrinth.com/mod/backported-spears) 1.4.7+ (Backported Spears needs Forge 47.4+) |
 
 Each version lives on its own **branch** (`26.3Fabric` is the default branch); the branch root is the Gradle project. See [CHANGELOG.md](CHANGELOG.md) for the changelog.
 
